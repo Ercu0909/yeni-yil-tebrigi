@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yeni Yıl Tebriği</title>
+<style>
+    body {
+        margin: 0;
+        background: #111;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Neon RGB Buton */
+    #msg {
+        background: rgba(0,0,0,0.5);
+        border: 2px solid #00eaff;
+        padding: 15px 35px;
+        border-radius: 40px;
+        font-size: 20px;
+        cursor: pointer;
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+        transition: all 0.8s ease;
+        box-shadow: 0 0 20px #00eaff;
+        z-index: 10;
+        font-weight: bold;
+
+        /* RGB yazı animasyonu */
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        background-image: linear-gradient(90deg,
+            red,
+            yellow,
+            lime,
+            cyan,
+            blue,
+            magenta,
+            red);
+        background-size: 400% 400%;
+        animation: rgbText 4s linear infinite;
+    }
+
+    /* RGB Shine animasyonu */
+    @keyframes rgbText {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 100% 50%; }
+    }
+
+    /* Buton tıklama patlama efekti */
+    @keyframes explode {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(3); opacity: 0; }
+    }
+
+    /* Neon yazı efekti */
+    #bigText {
+        position: absolute;
+        color: #fff;
+        font-size: 0;
+        opacity: 0;
+        text-align: center;
+        transition: all 1s ease;
+        text-shadow:
+            0 0 10px #00eaff,
+            0 0 20px #00eaff,
+            0 0 40px #00eaff,
+            0 0 80px #00eaff;
+    }
+
+    /* Kar parçacıkları */
+    .snow {
+        position: fixed;
+        top: -10px;
+        width: 8px;
+        height: 8px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<audio id="music" src="jingle.mp3" preload="auto"></audio>
+
+<div id="msg">Size özel bir mesaj</div>
+<div id="bigText">Yeni Yılınız Kutlu Olsun<br>Mutlu ve huzurlu yıllar dilerim.</div>
+
+<script>
+    // Başlangıç animasyonu
+    setTimeout(() => {
+        const msg = document.getElementById("msg");
+        msg.style.opacity = "1";
+        msg.style.transform = "scale(1) rotate(360deg)";
+    }, 500);
+
+    // Kar üretme
+    function createSnow() {
+        const snow = document.createElement("div");
+        snow.classList.add("snow");
+        snow.style.left = Math.random() * window.innerWidth + "px";
+        snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        snow.style.width = snow.style.height = (Math.random() * 4 + 4) + "px";
+        document.body.appendChild(snow);
+        setTimeout(() => snow.remove(), 5000);
+    }
+
+    // Tıklama
+    document.getElementById("msg").onclick = function () {
+        const big = document.getElementById("bigText");
+        const music = document.getElementById("music");
+
+        // Buton patlama animasyonu
+        this.style.animation = "explode 0.6s forwards";
+
+        // 0.5 saniye sonra yazıyı göster
+        setTimeout(() => {
+            big.style.fontSize = "48px";
+            big.style.opacity = "1";
+        }, 500);
+
+        // Müzik
+        music.volume = 0.5;
+        music.play().catch(()=>{});
+
+        // Kar yağdır
+        setInterval(createSnow, 150);
+    };
+</script>
+
+</body>
+</html>
